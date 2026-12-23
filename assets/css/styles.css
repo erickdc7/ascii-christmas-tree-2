@@ -1,0 +1,185 @@
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --control-size: 2.75rem;
+  --control-gap: 0.5rem;
+  --edge: max(0.75rem, env(safe-area-inset-bottom));
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  color: #e8eef5;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Escenario ---------- */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  /* Arrastrar gira el árbol: el navegador no debe desplazar ni hacer zoom. */
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* El tamaño lo fija el script para que las celdas llenen la ventana. */
+.stage__canvas {
+  display: block;
+  flex: none;
+  max-width: none;
+}
+
+/* ---------- Saludo ---------- */
+
+/*
+ * Va en el cielo, justo encima de la estrella. La punta de la estrella queda
+ * siempre a un 42 % del lado corto de la ventana por encima del centro, así
+ * que el texto se apoya un poco más arriba en cualquier pantalla.
+ */
+.greeting {
+  position: absolute;
+  right: 0;
+  bottom: calc(50% + 44.8vmin);
+  left: 0;
+  margin: 0;
+  color: #ffd750;
+  font-family: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+  /* Cabe en el hueco sobre la estrella (apaisado) y en el ancho (vertical). */
+  font-size: min(9vw, 3.6vh);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-indent: 0.18em;
+  text-shadow:
+    0 0 0.35em rgb(255 190 60 / 0.75),
+    0 0 1em rgb(255 150 40 / 0.4);
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Aparece cuando el árbol ya está montado. */
+.stage.is-built .greeting {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Controles ---------- */
+
+.controls {
+  position: absolute;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: var(--edge);
+  display: flex;
+  gap: var(--control-gap);
+}
+
+.controls__button {
+  display: grid;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.controls__button:hover,
+.controls__button:focus-visible {
+  border-color: rgb(255 255 255 / 0.6);
+  background: rgb(30 30 30 / 0.85);
+  opacity: 1;
+}
+
+.controls__button:focus-visible {
+  outline: 2px solid #ffd046;
+  outline-offset: 2px;
+}
+
+.controls__button:active {
+  background: rgb(60 60 60 / 0.9);
+}
+
+.controls__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.controls__icon--play,
+.controls__button[aria-pressed='true'] .controls__icon--pause {
+  display: none;
+}
+
+.controls__button[aria-pressed='true'] .controls__icon--play {
+  display: block;
+}
+
+/* ---------- Avisos ---------- */
+
+.notice {
+  position: absolute;
+  inset: auto 1rem 50%;
+  margin: 0;
+  text-align: center;
+}
+
+/* ---------- Pantallas muy bajas (móvil apaisado) ---------- */
+
+@media (max-height: 420px) {
+  :root {
+    --control-size: 2.5rem;
+  }
+}
+
+/* ---------- Preferencias del usuario ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .controls__button,
+  .greeting {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .controls__button {
+    border-color: ButtonText;
+    opacity: 1;
+  }
+}

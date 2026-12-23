@@ -1,0 +1,11 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores y herramientas
+.vscode/
+.idea/
+.claude/
+
+# Dependencias (por si se añade tooling)
+node_modules/

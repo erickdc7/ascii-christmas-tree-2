@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Árbol de Navidad en caracteres</title>
+    <meta
+      name="description"
+      content="Un árbol de Navidad en 3D hecho con caracteres de texto que gira bajo la nieve."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Árbol de Navidad en caracteres" />
+    <meta
+      property="og:description"
+      content="Un árbol de Navidad en 3D hecho con caracteres de texto que gira bajo la nieve."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script type="module" src="assets/js/main.js"></script>
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <canvas
+        class="stage__canvas"
+        id="scene"
+        role="img"
+        aria-label="Animación: un árbol de Navidad hecho de caracteres crece sobre un disco de nieve, se adorna con una guirnalda roja, bolas de colores, una estrella y regalos, y gira lentamente mientras nieva. Arrastra o usa las flechas izquierda y derecha para girarlo."
+      ></canvas>
+
+      <h1 class="greeting">Feliz Navidad</h1>
+
+      <div class="controls">
+        <button class="controls__button" id="pause" type="button" aria-label="Pausar" aria-pressed="false" title="Pausar (Espacio)">
+          <svg class="controls__icon controls__icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5h3v14H7zM14 5h3v14h-3z" />
+          </svg>
+          <svg class="controls__icon controls__icon--play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+        <button class="controls__button" id="replay" type="button" aria-label="Repetir desde el inicio" title="Repetir (R)">
+          <svg class="controls__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" />
+          </svg>
+        </button>
+      </div>
+
+      <noscript>
+        <p class="notice">Esta animación necesita JavaScript para dibujarse.</p>
+      </noscript>
+    </main>
+  </body>
+</html>
