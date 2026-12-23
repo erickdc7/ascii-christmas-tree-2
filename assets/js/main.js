@@ -25,8 +25,6 @@ class App {
   constructor() {
     this.stage = document.getElementById('stage');
     this.canvas = document.getElementById('scene');
-    this.pauseButton = document.getElementById('pause');
-    this.replayButton = document.getElementById('replay');
 
     const random = createRandom(SEED);
     this.scene = buildScene(random);
@@ -63,14 +61,10 @@ class App {
   bindEvents() {
     new ResizeObserver(() => this.layout()).observe(this.stage);
     this.bindDrag();
-    this.pauseButton.addEventListener('click', () => this.togglePause());
-    this.replayButton.addEventListener('click', () => this.replay());
     window.addEventListener('keydown', (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.repeat && !event.key.startsWith('Arrow')) return;
       if (event.code === 'Space') {
-        // Sobre un botón, la barra espaciadora ya lo activa por sí sola.
-        if (event.target instanceof HTMLButtonElement) return;
         event.preventDefault();
         this.togglePause();
       } else if (event.key.toLowerCase() === 'r') {
@@ -84,9 +78,6 @@ class App {
 
   togglePause() {
     this.paused = !this.paused;
-    this.pauseButton.setAttribute('aria-pressed', String(this.paused));
-    this.pauseButton.setAttribute('aria-label', this.paused ? 'Reanudar' : 'Pausar');
-    this.pauseButton.title = this.paused ? 'Reanudar (Espacio)' : 'Pausar (Espacio)';
   }
 
   replay() {
@@ -157,7 +148,7 @@ class App {
     let lastTime = 0;
 
     stage.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 || event.target.closest('button')) return;
+      if (event.button !== 0) return;
       this.dragging = true;
       this.spinSpeed = 0;
       lastX = event.clientX;

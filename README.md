@@ -17,11 +17,11 @@ Es una adaptación a la web de [itsdragonfruitmc/Christmas-tree](https://github.
 
 ## Controles
 
-| Acción             | Teclado   | Pantalla                  |
-| ------------------ | --------- | ------------------------- |
-| Pausar o reanudar  | `Espacio` | Botón de pausa            |
-| Repetir el montaje | `R`       | Botón de la flecha        |
-| Girar el árbol     | `←` `→`   | Arrastrar con ratón o dedo |
+| Acción             | Cómo                                        |
+| ------------------ | ------------------------------------------- |
+| Girar el árbol     | Arrastrar con ratón o dedo, o teclas `←` `→` |
+| Pausar o reanudar  | Tecla `Espacio`                             |
+| Repetir el montaje | Tecla `R`                                   |
 
 ## Verlo en local
 
@@ -47,7 +47,7 @@ Todas las rutas son relativas, así que funciona tal cual en una subcarpeta.
 ├── index.html
 ├── assets
 │   ├── css
-│   │   └── styles.css            Escenario y botones
+│   │   └── styles.css            Escenario y saludo
 │   ├── img
 │   │   └── favicon.svg
 │   └── js

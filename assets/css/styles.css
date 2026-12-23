@@ -7,9 +7,6 @@
 }
 
 :root {
-  --control-size: 2.75rem;
-  --control-gap: 0.5rem;
-  --edge: max(0.75rem, env(safe-area-inset-bottom));
   color-scheme: dark;
 }
 
@@ -92,65 +89,6 @@ body {
   transform: none;
 }
 
-/* ---------- Controles ---------- */
-
-.controls {
-  position: absolute;
-  right: max(0.75rem, env(safe-area-inset-right));
-  bottom: var(--edge);
-  display: flex;
-  gap: var(--control-gap);
-}
-
-.controls__button {
-  display: grid;
-  place-items: center;
-  width: var(--control-size);
-  height: var(--control-size);
-  padding: 0;
-  border: 1px solid rgb(255 255 255 / 0.22);
-  border-radius: 50%;
-  background: rgb(0 0 0 / 0.55);
-  color: inherit;
-  cursor: pointer;
-  opacity: 0.6;
-  transition:
-    opacity 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.controls__button:hover,
-.controls__button:focus-visible {
-  border-color: rgb(255 255 255 / 0.6);
-  background: rgb(30 30 30 / 0.85);
-  opacity: 1;
-}
-
-.controls__button:focus-visible {
-  outline: 2px solid #ffd046;
-  outline-offset: 2px;
-}
-
-.controls__button:active {
-  background: rgb(60 60 60 / 0.9);
-}
-
-.controls__icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: currentColor;
-}
-
-.controls__icon--play,
-.controls__button[aria-pressed='true'] .controls__icon--pause {
-  display: none;
-}
-
-.controls__button[aria-pressed='true'] .controls__icon--play {
-  display: block;
-}
-
 /* ---------- Avisos ---------- */
 
 .notice {
@@ -160,26 +98,10 @@ body {
   text-align: center;
 }
 
-/* ---------- Pantallas muy bajas (móvil apaisado) ---------- */
-
-@media (max-height: 420px) {
-  :root {
-    --control-size: 2.5rem;
-  }
-}
-
 /* ---------- Preferencias del usuario ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .controls__button,
   .greeting {
     transition: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .controls__button {
-    border-color: ButtonText;
-    opacity: 1;
   }
 }
