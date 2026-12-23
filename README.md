@@ -49,7 +49,8 @@ Todas las rutas son relativas, así que funciona tal cual en una subcarpeta.
 │   ├── css
 │   │   └── styles.css            Escenario y saludo
 │   ├── img
-│   │   └── favicon.svg
+│   │   ├── apple-touch-icon.png  Icono para pantalla de inicio
+│   │   └── favicon-32.png        Icono de la pestaña
 │   └── js
 │       ├── main.js               Arranque, bucle, controles y encaje en pantalla
 │       ├── config.js             Medidas, colores, regalos y cámara
